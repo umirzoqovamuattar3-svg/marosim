@@ -1,0 +1,27 @@
+# Render Blueprint: GitHub reponi ulang -> New -> Blueprint
+services:
+  - type: web
+    name: marosim
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix backend install --omit=dev
+    startCommand: node backend/src/server.js
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: EXPOSE_CODES
+        value: "false"
+      - key: DATABASE_URL        # Supabase: Project Settings -> Database -> Connection string (URI)
+        sync: false
+      - key: ADMIN_EMAIL
+        sync: false
+      - key: ADMIN_PASSWORD      # 8+ belgi, harf va raqam
+        sync: false
+      - key: QR_SECRET
+        generateValue: true
+      - key: PW_PEPPER
+        generateValue: true
